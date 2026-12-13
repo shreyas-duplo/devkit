@@ -7,7 +7,7 @@
       <input id="mp-report-name" type="text" class="form-control" name="reportName"
              [ngModel]="form().reportName" (ngModelChange)="patch({ reportName: $event })"
              required maxlength="60" validation-state validation-errors
-             [customErrorMessage]="{ required: 'Enter a report name.' }" />
+             customErrorMessage="Enter a report name." />
     </form-field>
 
     <form-field>
@@ -52,10 +52,10 @@
   </form>
 
   <section class="results" aria-label="Charts">
-    @if (shown() && charts(); as list) {
-      <h2 #heading class="results-title" tabindex="-1">{{ form().reportName }}</h2>
-      <p class="results-sub">{{ serviceLabel() }}, {{ range }}</p>
-      @for (c of list; track c.metric) {
+    @if (shown() && snapshot(); as snap) {
+      <h2 #heading class="results-title" tabindex="-1">{{ snap.reportName }}</h2>
+      <p class="results-sub">{{ snap.serviceLabel }}, {{ range }}</p>
+      @for (c of snap.charts; track c.metric) {
         <figure class="chart-card">
           <figcaption class="chart-title">{{ c.title }}</figcaption>
           <div class="chart" role="img" [attr.aria-label]="c.title + '. ' + c.summary"

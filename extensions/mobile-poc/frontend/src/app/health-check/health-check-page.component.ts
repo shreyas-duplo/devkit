@@ -6,6 +6,8 @@ import { AtLeastOneDirective } from './at-least-one.directive';
 import { HEALTH_DEFAULTS, HealthForm, isHealthFormValid, Metric, METRICS, SERVICES } from './health-form.model';
 import { ChartSpec, chartsFor } from './metric-chart-options';
 
+interface Snapshot { reportName: string; serviceLabel: string; charts: ChartSpec[] }
+
 const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 
 @Component({
@@ -33,11 +35,13 @@ export class HealthCheckPageComponent {
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
   protected readonly range = `${fmtDay(new Date(this.endDate.getFullYear(), this.endDate.getMonth(), this.endDate.getDate() - 6))} to ${fmtDay(this.endDate)}`;
-  protected readonly serviceLabel = computed(() => SERVICES.find(s => s.id === this.form().service)?.label ?? '');
-
-  // Invalid edits keep the last good charts on screen.
-  protected readonly charts = linkedSignal<ChartSpec[] | null, ChartSpec[] | null>({
-    source: () => chartsFor(this.form(), this.endDate, this.reducedMotion),
+  // Invalid edits keep the last good heading and charts together.
+  protected readonly snapshot = linkedSignal<Snapshot | null, Snapshot | null>({
+    source: () => {
+      const f = this.form();
+      const charts = chartsFor(f, this.endDate, this.reducedMotion);
+      return charts && { reportName: f.reportName, serviceLabel: SERVICES.find(s => s.id === f.service)?.label ?? '', charts };
+    },
     computation: (next, previous) => next ?? previous?.value ?? null,
   });
 
