@@ -35,4 +35,13 @@ describe('ChatStore', () => {
     tick(1000);
   }));
   it('rejects an unknown ticket id', () => expect(store.send('nope', 'hi', [])).toBeNull());
+  it('gives each message a distinct id', fakeAsync(() => {
+    const id = store.tickets()[0].id;
+    store.send(id, 'one', []);
+    tick(1000);
+    store.send(id, 'two', []);
+    tick(1000);
+    const ids = store.ticket(id)!.messages.map(m => m.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  }));
 });
