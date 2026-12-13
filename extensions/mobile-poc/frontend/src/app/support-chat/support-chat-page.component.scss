@@ -1,0 +1,32 @@
+@use '../shared/layout' as *;
+
+:host {
+  display: block;
+  height: calc(100dvh - var(--navbar-h) - 1.25rem);
+  container: mp / inline-size;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+  height: 100%;
+
+  @include medium-up {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  @include expanded-up {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+}
+
+// Compact: list or chat. Medium and up: both.
+:host(.has-ticket) .list-pane,
+:host(:not(.has-ticket)) .chat-pane {
+  display: none;
+
+  @include medium-up {
+    display: flex;
+  }
+}

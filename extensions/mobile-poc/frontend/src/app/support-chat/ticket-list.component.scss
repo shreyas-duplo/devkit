@@ -1,0 +1,144 @@
+@use '../shared/g-structure' as *;
+
+:host {
+  @extend %g-card;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 8px 6px 12px;
+  border-bottom: 1px solid $g-border;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: $g-headings;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.new {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 22px;
+  background: $g-primary;
+  color: $g-on-primary;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: $g-on-primary;
+    text-decoration: none;
+  }
+}
+
+.plus {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.rows {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid $g-border;
+  }
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 12px;
+  color: $g-body;
+  text-decoration: none;
+
+  &:hover {
+    color: $g-body;
+    text-decoration: none;
+    background: color-mix(in srgb, $g-primary 4%, transparent);
+  }
+
+  &.selected {
+    background: color-mix(in srgb, $g-primary 8%, transparent);
+    box-shadow: inset 2px 0 0 $g-primary;
+  }
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.row-title,
+.preview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-title {
+  color: $g-headings;
+  font-weight: 600;
+}
+
+.preview {
+  color: $g-secondary-text;
+  font-size: 13px;
+}
+
+.time {
+  flex: none;
+  color: $g-secondary-text;
+  font-size: 12px;
+}
+
+.pill {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, $g-success 15%, transparent);
+  color: $g-success-text;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.open {
+    background: color-mix(in srgb, $g-warning 15%, transparent);
+    color: $g-warning-text;
+  }
+}

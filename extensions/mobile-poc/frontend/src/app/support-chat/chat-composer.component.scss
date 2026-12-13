@@ -1,0 +1,130 @@
+@use '../shared/g-structure' as *;
+
+$line: 24px;
+$pad-y: 10px;
+
+:host {
+  display: block;
+  padding: 8px 12px 12px;
+}
+
+.card {
+  border: 1px solid $g-border;
+  border-radius: 1.25rem;
+  background: $g-input-bg;
+  padding: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: $line + 2 * $pad-y;
+  max-height: 5 * $line + 2 * $pad-y;
+  padding: $pad-y 4px;
+  border: 0;
+  background: transparent;
+  color: $g-body;
+  font-size: 16px; // under 16px iOS zooms on focus
+  line-height: $line;
+  resize: none;
+  overflow-y: auto;
+
+  &::placeholder {
+    color: $g-secondary-text;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  @media (max-height: 479px) {
+    max-height: 2 * $line + 2 * $pad-y;
+  }
+}
+
+.card:focus-within {
+  border-color: $g-primary;
+  box-shadow: 0 0 0 1px $g-primary;
+}
+
+.icon-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $g-secondary-text;
+
+  mat-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.send {
+  background: $g-primary;
+  color: $g-on-primary;
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 4px 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding-left: 10px;
+  border: 1px solid $g-border;
+  border-radius: 999px;
+  background: $g-surface;
+  color: $g-body;
+  font-size: 13px;
+}
+
+.chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-size {
+  flex: none;
+  margin-left: 6px;
+  color: $g-secondary-text;
+}
+
+.chip-remove {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $g-secondary-text;
+  font-size: 18px;
+  line-height: 1;
+}

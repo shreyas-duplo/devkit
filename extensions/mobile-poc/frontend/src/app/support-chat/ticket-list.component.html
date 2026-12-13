@@ -1,0 +1,36 @@
+<header class="head">
+  <h1 class="title">Support chat</h1>
+  <a #newLink class="new" routerLink="new" [state]="fromList" [attr.aria-label]="wide() ? null : 'New ticket'">
+    <span class="plus" aria-hidden="true">+</span>
+    @if (wide()) {
+      <span>New ticket</span>
+    }
+  </a>
+</header>
+
+<nav class="rows" aria-label="Tickets">
+  <ul>
+    @for (r of rows(); track r.id) {
+      <li>
+        <a
+          #row
+          class="row"
+          [routerLink]="[r.id]"
+          [state]="fromList"
+          [attr.data-id]="r.id"
+          [class.selected]="r.id === selectedId()"
+          [attr.aria-current]="r.id === selectedId() ? 'page' : null"
+        >
+          <span class="line">
+            <span class="row-title">{{ r.title }}</span>
+            <span class="pill" [class.open]="r.open">{{ r.open ? 'Open' : 'Resolved' }}</span>
+          </span>
+          <span class="line">
+            <span class="preview">{{ r.preview }}</span>
+            <time class="time" [attr.datetime]="r.iso">{{ r.time }}</time>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

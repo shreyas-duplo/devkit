@@ -1,0 +1,53 @@
+@if (ticket() || draft()) {
+  <header class="head">
+    @if (narrow()) {
+      <button type="button" class="back" aria-label="Back to tickets" (click)="back.emit()">‹</button>
+    }
+    <h2 #heading class="title" tabindex="-1">{{ ticket()?.title ?? 'New ticket' }}</h2>
+    @if (ticket(); as t) {
+      <span class="pill" [class.open]="t.status === 'open'">{{ t.status === 'open' ? 'Open' : 'Resolved' }}</span>
+    }
+  </header>
+
+  <div #list class="messages" role="region" aria-label="Messages" tabindex="0">
+    @for (m of ticket()?.messages ?? []; track m.id) {
+      @if (m.role === 'assistant') {
+        <div class="msg assistant">
+          <span class="avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
+          <div class="body">
+            <span class="visually-hidden">Assistant:</span>
+            <mp-message-text [text]="m.text" />
+          </div>
+        </div>
+      } @else {
+        <div class="msg user">
+          <div class="bubble">
+            <span class="visually-hidden">You:</span>
+            <mp-message-text [text]="m.text" />
+            @if (m.attachments.length) {
+              <ul class="chips" aria-label="Attachments">
+                @for (a of m.attachments; track $index) {
+                  <li class="chip"><span class="chip-name">{{ a.name }}</span> <span class="chip-size">{{ formatSize(a.sizeBytes) }}</span></li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      }
+    } @empty {
+      <p class="hint">Describe the problem to open a ticket.</p>
+    }
+    @if (pending()) {
+      <div class="msg assistant">
+        <span class="avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
+        <div class="body thinking">Thinking<span class="dots-loader" aria-hidden="true"><span></span><span></span><span></span></span></div>
+      </div>
+    }
+  </div>
+
+  <div class="visually-hidden" role="status">{{ announcement() }}</div>
+
+  <mp-chat-composer [disabled]="pending()" (send)="send.emit($event)" />
+} @else {
+  <p class="empty">Pick a ticket or start a new one.</p>
+}

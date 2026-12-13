@@ -1,0 +1,198 @@
+@use '../shared/g-structure' as *;
+@use '../shared/layout' as *;
+
+@include dots-loader;
+
+:host {
+  @extend %g-card;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 12px;
+  border-bottom: 1px solid $g-border;
+
+  @media (max-height: 479px) {
+    height: 40px;
+    min-height: 0;
+    padding-block: 0;
+  }
+}
+
+.back {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -2px 0 -2px -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: $g-headings;
+  font-size: 28px;
+  line-height: 1;
+
+  @include medium-up {
+    display: none;
+  }
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: $g-headings;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pill {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, $g-success 15%, transparent);
+  color: $g-success-text;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.open {
+    background: color-mix(in srgb, $g-warning 15%, transparent);
+    color: $g-warning-text;
+  }
+}
+
+.messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  color: $g-body;
+}
+
+.msg {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+
+  &.user {
+    justify-content: flex-end;
+  }
+}
+
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: $g-primary;
+  color: $g-on-primary;
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.body {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 85%;
+  padding-top: 2px;
+}
+
+.bubble {
+  min-width: 0;
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, $g-primary 10%, transparent);
+  color: $g-headings;
+}
+
+.thinking {
+  color: $g-secondary-text;
+
+  @media (prefers-reduced-motion: reduce) {
+    .dots-loader span {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 10px;
+  border: 1px solid $g-border;
+  border-radius: 999px;
+  background: $g-surface;
+  color: $g-body;
+  font-size: 13px;
+}
+
+.chip-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-size {
+  flex: none;
+  margin-left: 6px;
+  color: $g-secondary-text;
+}
+
+.hint,
+.empty {
+  margin: 0;
+  color: $g-secondary-text;
+}
+
+.empty {
+  margin: auto;
+  padding: 24px;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

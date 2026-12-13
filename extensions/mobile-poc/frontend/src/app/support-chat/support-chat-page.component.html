@@ -1,0 +1,12 @@
+<div class="page">
+  <mp-ticket-list class="list-pane" [tickets]="store.tickets()" [selectedId]="ticket()?.id ?? null" [wide]="wide()" />
+  <mp-ticket-chat
+    class="chat-pane"
+    [ticket]="ticket()"
+    [draft]="isDraft()"
+    [pending]="pending()"
+    [narrow]="!wide()"
+    (back)="back()"
+    (send)="send($event)"
+  />
+</div>
