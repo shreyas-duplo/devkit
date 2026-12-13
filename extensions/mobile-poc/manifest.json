@@ -1,0 +1,40 @@
+{
+  "manifestVersion": "1.0",
+  "id": "com.duplocloud.mobile-poc",
+  "name": "Mobile POC",
+  "version": "0.1.0",
+  "sdkVersion": "REPLACED_BY_SKILL_FROM_sdk-version_ENDPOINT",
+  "backend": {
+    "assemblyDir": "com.duplocloud.mobile-poc/0.1.0/backend",
+    "entryAssembly": "Duplo.Extension.MobilePoc.dll"
+  },
+  "resources": [{
+    "ticketOriginType": "MobilePocStub",
+    "restSegment": "extensions/mobile-poc-stubs",
+    "subType": "mobile-poc-stub",
+    "archetype": "typed",
+    "entityType": "Duplo.Extension.MobilePoc.MobilePocStub",
+    "specType": "Duplo.Extension.MobilePoc.MobilePocStubSpec",
+    "resultType": "Duplo.Extension.MobilePoc.MobilePocStubResult",
+    "hooksType": "Duplo.Extension.MobilePoc.MobilePocStubHooks",
+    "serviceType": "Duplo.Extension.MobilePoc.MobilePocStubService"
+  }],
+  "frontend": {
+    "remote": {
+      "remoteName": "duploExtensionMobilePoc",
+      "remoteEntry": "/v1/aiservicedesk/extensions/com.duplocloud.mobile-poc/fe/remoteEntry.json",
+      "exposedModule": "./Extension",
+      "type": "module"
+    },
+    "menus": [
+      { "id": "com.duplocloud.mobile-poc-health-check", "title": "Health check", "type": "item",
+        "matIcon": "chart-line", "relativeUrl": "extensions/mobile-poc-health-check", "order": 40 },
+      { "id": "com.duplocloud.mobile-poc-support-chat", "title": "Support chat", "type": "item",
+        "matIcon": "message-text-outline", "relativeUrl": "extensions/mobile-poc-support-chat", "order": 41 }
+    ],
+    "routes": [
+      { "path": "extensions/mobile-poc-health-check", "subType": "health-check" },
+      { "path": "extensions/mobile-poc-support-chat", "subType": "support-chat" }
+    ]
+  }
+}

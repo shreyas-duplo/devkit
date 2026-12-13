@@ -1,0 +1,4 @@
+$mp-medium: 600px;
+$mp-expanded: 840px;
+@mixin medium-up { @container mp (min-width: #{$mp-medium}) { @content; } }
+@mixin expanded-up { @container mp (min-width: #{$mp-expanded}) { @content; } }
