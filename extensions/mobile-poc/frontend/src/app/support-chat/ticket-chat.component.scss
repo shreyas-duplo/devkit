@@ -254,6 +254,9 @@
 }
 
 .mp-empty-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 0.5rem;
   border-radius: 8px;
   font-weight: 600;

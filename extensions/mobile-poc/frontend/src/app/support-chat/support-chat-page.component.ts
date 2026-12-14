@@ -49,6 +49,7 @@ export class SupportChatPageComponent {
   );
 
   protected readonly wide = signal(false);
+  protected readonly createdId = signal<string | null>(null);
   protected readonly isDraft = computed(() => this.ticketId() === 'new');
   protected readonly ticket = computed(() => {
     const id = this.ticketId();
@@ -100,6 +101,7 @@ export class SupportChatPageComponent {
     if (!shown) return;
     const id = this.store.send(shown, e.text, e.attachments);
     if (id && shown === 'new') {
+      this.createdId.set(id);
       const state = this.openedFromList ? FROM_LIST_STATE : undefined;
       this.router.navigate([id], { relativeTo: this.route, replaceUrl: true, state });
     }

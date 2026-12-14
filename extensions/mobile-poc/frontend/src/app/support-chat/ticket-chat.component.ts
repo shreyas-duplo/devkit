@@ -20,6 +20,8 @@ export class TicketChatComponent {
   readonly draft = input(false);
   readonly pending = input(false);
   readonly narrow = input(false);
+  /** Ticket just created from the draft; it keeps the composer state. */
+  readonly createdId = input<string | null>(null);
   readonly back = output<void>();
   readonly send = output<ComposerSend>();
 
@@ -44,13 +46,20 @@ export class TicketChatComponent {
   });
 
   constructor() {
-    // Switching tickets clears the composer; a draft turning into its ticket keeps it.
+    // Switching tickets clears the composer, except when the draft becomes its own new ticket.
     let shown: string | null | undefined;
+    let kept: string | null = null;
     effect(() => {
       const next = this.draft() ? 'new' : this.ticket()?.id ?? null;
       const from = shown;
       shown = next;
-      if (from !== undefined && from !== next && from !== 'new') untracked(() => this.composer()?.reset());
+      if (from === undefined || from === next) return;
+      const created = untracked(this.createdId);
+      if (from === 'new' && next === created && created !== kept) {
+        kept = created; // only once: a later draft opening this ticket still resets
+        return;
+      }
+      untracked(() => this.composer()?.reset());
     });
     effect(() => {
       this.ticket()?.id;

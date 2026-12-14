@@ -63,7 +63,6 @@
       content: '';
       position: absolute;
       inset: -8px -4px;
-      min-height: 44px;
     }
   }
 }
@@ -74,6 +73,7 @@
 }
 
 .mp-rows {
+  position: relative; // contains the sr-only spans
   flex: 1;
   min-height: 0;
   overflow-x: hidden;
