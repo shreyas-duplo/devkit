@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, linkedSignal, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatIconModule } from '@angular/material/icon';
 import { EchartsThemeService, SharedFormsModule } from '@duplocloud-internal/ng-common-lib';
 import { NgxEchartsDirective } from 'ngx-echarts';
 import { AtLeastOneDirective } from './at-least-one.directive';
@@ -12,7 +13,7 @@ const fmtDay = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day:
 
 @Component({
   selector: 'mp-health-check-page',
-  imports: [FormsModule, SharedFormsModule, NgxEchartsDirective, AtLeastOneDirective],
+  imports: [FormsModule, MatIconModule, SharedFormsModule, NgxEchartsDirective, AtLeastOneDirective],
   templateUrl: './health-check-page.component.html',
   styleUrl: './health-check-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -60,7 +61,7 @@ export class HealthCheckPageComponent {
     requestAnimationFrame(() => {
       const el = this.heading()?.nativeElement;
       el?.focus({ preventScroll: true });
-      el?.scrollIntoView({ block: 'nearest', behavior: this.reducedMotion ? 'auto' : 'smooth' });
+      el?.scrollIntoView({ block: 'start', behavior: this.reducedMotion ? 'auto' : 'smooth' });
     });
   }
 }

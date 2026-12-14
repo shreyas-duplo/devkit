@@ -1,4 +1,5 @@
 @use '../shared/g-structure' as *;
+@use '../shared/layout' as *;
 
 :host {
   @extend %g-card;
@@ -9,17 +10,17 @@
   overflow: hidden;
 }
 
-.head {
+.mp-head {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 56px;
-  padding: 6px 8px 6px 12px;
+  gap: 0.5rem;
+  height: 56px;
+  padding: 0 1rem;
   border-bottom: 1px solid $g-border;
 }
 
-.title {
+.mp-title {
   flex: 1;
   min-width: 0;
   margin: 0;
@@ -27,19 +28,19 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: $g-headings;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
 }
 
-.new {
+.mp-new {
+  position: relative;
   flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 12px;
+  min-width: auto;
+  padding: 4px 12px;
   border-radius: 22px;
   background: $g-primary;
   color: $g-on-primary;
@@ -50,16 +51,32 @@
     color: $g-on-primary;
     text-decoration: none;
   }
+
+  &:focus-visible {
+    outline: 2px solid $g-primary;
+    outline-offset: 2px;
+  }
+
+  // Invisible 44px tap area on touch; the visible pill stays compact.
+  @include coarse {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -8px -4px;
+      min-height: 44px;
+    }
+  }
 }
 
-.plus {
-  font-size: 22px;
+.mp-plus {
+  font-size: 1.143rem;
   line-height: 1;
 }
 
-.rows {
+.mp-rows {
   flex: 1;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
 
@@ -74,72 +91,74 @@
   }
 }
 
-.ticket-row {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
+.mp-ticket {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.643rem;
+  row-gap: 0.143rem;
   min-width: 0;
-  min-height: 56px;
-  padding: 8px 8px 8px 12px; // same inline padding as .head
-  color: $g-body;
+  min-height: 60px;
+  padding: 0.714rem 1rem;
   text-decoration: none;
 
+  > * {
+    min-width: 0;
+  }
+
   &:hover {
-    color: $g-body;
+    background: $g-neutral-50;
     text-decoration: none;
-    background: color-mix(in srgb, $g-primary 4%, transparent);
   }
 
-  &.selected {
-    background: color-mix(in srgb, $g-primary 8%, transparent);
-    box-shadow: inset 2px 0 0 $g-primary;
+  &.mp-selected {
+    background: $g-primary-50;
+    box-shadow: inset 3px 0 0 $g-primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $g-primary;
+    outline-offset: -2px; // inside the scroller, so it isn't clipped
   }
 }
 
-.line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
+.mp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $g-success;
+
+  &.mp-open {
+    background: $g-warning;
+  }
 }
 
-.row-title,
-.preview {
-  flex: 1;
-  min-width: 0;
+.mp-ticket-title,
+.mp-preview {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.row-title {
+.mp-ticket-title {
   color: $g-headings;
-  font-weight: 600;
+  font-size: 0.929rem;
+  font-weight: 500;
 }
 
-.preview {
+.mp-time {
+  justify-self: end;
+  color: $g-secondary-text; // --text-muted is ~1.8:1, fails AA
+  font-size: 0.786rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-preview {
+  grid-column: 2;
   color: $g-secondary-text;
-  font-size: 13px;
+  font-size: 0.857rem;
 }
 
-.time {
-  flex: none;
-  color: $g-secondary-text;
-  font-size: 12px;
-}
-
-.pill {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, $g-success 15%, transparent);
-  color: $g-success-text;
-  font-size: 12px;
-  font-weight: 600;
-
-  &.open {
-    background: color-mix(in srgb, $g-warning 15%, transparent);
-    color: $g-warning-text;
-  }
+.mp-sr {
+  @extend %mp-sr-only;
 }

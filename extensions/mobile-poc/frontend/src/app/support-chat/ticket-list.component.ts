@@ -35,7 +35,6 @@ function preview(t: Ticket): string {
 export class TicketListComponent {
   readonly tickets = input.required<Ticket[]>();
   readonly selectedId = input<string | null>(null);
-  readonly wide = input(false);
 
   protected readonly fromList = FROM_LIST_STATE;
   protected readonly rows = computed(() => {

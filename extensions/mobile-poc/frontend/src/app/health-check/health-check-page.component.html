@@ -1,71 +1,83 @@
-<div class="page">
-  <h1 class="page-title">Health check</h1>
+<div class="mp-page">
+  <h1 class="mp-page-title">Health check</h1>
 
-  <form #f="ngForm" class="form-card" novalidate (ngSubmit)="submit(f.valid === true)">
-    <form-field>
-      <label class="element-label" for="mp-report-name">Report name *</label>
-      <input id="mp-report-name" type="text" class="form-control" name="reportName"
+  <form #f="ngForm" class="mp-form" novalidate (ngSubmit)="submit(f.valid === true)">
+    <div class="mp-field">
+      <label class="mp-label" for="mp-report-name">Report name <span class="mp-req" aria-hidden="true">*</span></label>
+      <input id="mp-report-name" type="text" class="form-control mp-input" name="reportName"
              [ngModel]="form().reportName" (ngModelChange)="patch({ reportName: $event })"
              required maxlength="60" validation-state validation-errors
              customErrorMessage="Enter a report name." />
-    </form-field>
-
-    <form-field>
-      <label class="element-label" for="mp-service">Service</label>
-      <ng-select inputId="mp-service" name="service" [items]="services" bindLabel="label" bindValue="id"
-                 [clearable]="false" [searchable]="false"
-                 [ngModel]="form().service" (ngModelChange)="patch({ service: $event })" />
-    </form-field>
-
-    <fieldset ngModelGroup="metrics" #grp="ngModelGroup" mpAtLeastOne>
-      <legend class="element-label">Metrics</legend>
-      @for (m of metrics; track m.id) {
-        <div class="custom-control custom-checkbox">
-          <input type="checkbox" class="custom-control-input" [id]="'mp-metric-' + m.id" [name]="m.id"
-                 [ngModel]="form().metrics[m.id]" (ngModelChange)="patchMetric(m.id, $event)" />
-          <label class="custom-control-label" [for]="'mp-metric-' + m.id">{{ m.label }}</label>
-        </div>
-      }
-      @if (f.submitted && grp.invalid) {
-        <div class="invalid-feedback d-block">Pick at least one metric.</div>
-      }
-    </fieldset>
-
-    <fieldset>
-      <legend class="element-label">Chart style</legend>
-      @for (s of styles; track s.id) {
-        <div class="custom-control custom-radio">
-          <input type="radio" class="custom-control-input" [id]="'mp-style-' + s.id" name="style" [value]="s.id"
-                 [ngModel]="form().style" (ngModelChange)="patch({ style: $event })" />
-          <label class="custom-control-label" [for]="'mp-style-' + s.id">{{ s.label }}</label>
-        </div>
-      }
-    </fieldset>
-
-    <div class="custom-control custom-switch">
-      <input type="checkbox" class="custom-control-input" id="mp-compare" name="compare"
-             [ngModel]="form().compare" (ngModelChange)="patch({ compare: $event })" />
-      <label class="custom-control-label" for="mp-compare">Compare with previous week</label>
     </div>
 
-    <button type="submit" class="btn btn-primary submit">Show charts</button>
+    <div class="mp-field">
+      <label class="mp-label" for="mp-service">Service</label>
+      <ng-select class="mp-select" inputId="mp-service" name="service" [items]="services" bindLabel="label"
+                 bindValue="id" [clearable]="false" [searchable]="false"
+                 [ngModel]="form().service" (ngModelChange)="patch({ service: $event })" />
+    </div>
+
+    <fieldset class="mp-field" ngModelGroup="metrics" #grp="ngModelGroup" mpAtLeastOne>
+      <legend class="mp-label">Metrics</legend>
+      <div class="mp-metrics">
+        @for (m of metrics; track m.id) {
+          <label class="mp-option">
+            <input type="checkbox" [name]="m.id"
+                   [ngModel]="form().metrics[m.id]" (ngModelChange)="patchMetric(m.id, $event)" />
+            <span>{{ m.label }}</span>
+          </label>
+        }
+      </div>
+      @if (f.submitted && grp.invalid) {
+        <div class="mp-error">Pick at least one metric.</div>
+      }
+    </fieldset>
+
+    <fieldset class="mp-field">
+      <legend class="mp-label">Chart style</legend>
+      <div class="mp-styles">
+        @for (s of styles; track s.id) {
+          <label class="mp-option">
+            <input type="radio" name="style" [value]="s.id"
+                   [ngModel]="form().style" (ngModelChange)="patch({ style: $event })" />
+            <span>{{ s.label }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <label class="mp-option mp-toggle">
+      <input type="checkbox" role="switch" name="compare"
+             [ngModel]="form().compare" (ngModelChange)="patch({ compare: $event })" />
+      <span class="mp-track" aria-hidden="true"></span>
+      <span>Compare with previous week</span>
+    </label>
+
+    <button type="submit" class="btn btn-primary mp-submit">Show charts</button>
   </form>
 
-  <section class="results" aria-label="Charts">
+  <section class="mp-results" aria-label="Charts">
     @if (shown() && snapshot(); as snap) {
-      <h2 #heading class="results-title" tabindex="-1">{{ snap.reportName }}</h2>
-      <p class="results-sub">{{ snap.serviceLabel }}, {{ range }}</p>
-      @for (c of snap.charts; track c.metric) {
-        <figure class="chart-card">
-          <figcaption class="chart-title">{{ c.title }}</figcaption>
-          <!-- ECharts aria overwrites aria-label on its own element, so the label sits on a wrapper. -->
-          <div role="img" [attr.aria-label]="c.title + '. ' + c.summary">
-            <div class="chart" echarts [options]="c.options" [theme]="theme()" [autoResize]="true"></div>
-          </div>
-        </figure>
-      }
+      <div class="mp-summary">
+        <h2 #heading class="mp-results-title" tabindex="-1">{{ snap.reportName }}</h2>
+        <p class="mp-results-sub">{{ snap.serviceLabel }} · {{ range }}</p>
+      </div>
+      <div class="mp-charts">
+        @for (c of snap.charts; track c.metric) {
+          <figure class="mp-chart-card">
+            <figcaption class="mp-chart-title">{{ c.title }}</figcaption>
+            <!-- ECharts aria overwrites aria-label on its own element, so the label sits on a wrapper. -->
+            <div class="mp-chart-body" role="img" [attr.aria-label]="c.title + '. ' + c.summary">
+              <div class="mp-chart" echarts [options]="c.options" [theme]="theme()" [autoResize]="true"></div>
+            </div>
+          </figure>
+        }
+      </div>
     } @else {
-      <p class="empty">Fill in the form and choose Show charts to see the last 7 days.</p>
+      <div class="mp-empty">
+        <mat-icon class="mp-empty-icon" svgIcon="chart-line" aria-hidden="true" />
+        <p>Fill in the form and choose Show charts to see the last 7 days.</p>
+      </div>
     }
   </section>
 </div>

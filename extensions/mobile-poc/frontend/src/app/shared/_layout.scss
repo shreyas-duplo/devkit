@@ -2,3 +2,15 @@ $mp-medium: 600px;
 $mp-expanded: 840px;
 @mixin medium-up { @container mp (min-width: #{$mp-medium}) { @content; } }
 @mixin expanded-up { @container mp (min-width: #{$mp-expanded}) { @content; } }
+@mixin coarse { @media (pointer: coarse) { @content; } }
+
+// Bootstrap 4 has no .visually-hidden; this is ours.
+%mp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

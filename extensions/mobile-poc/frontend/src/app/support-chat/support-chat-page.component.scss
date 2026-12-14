@@ -6,24 +6,28 @@
   container: mp / inline-size;
 }
 
-.page {
+.mp-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
-  gap: 16px;
+  gap: 1rem;
   height: 100%;
 
   @include medium-up {
     grid-template-columns: 240px minmax(0, 1fr);
   }
   @include expanded-up {
-    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-columns: 400px minmax(0, 1fr); // chat keeps >= 424px at 840
   }
 }
 
+.mp-sr {
+  @extend %mp-sr-only;
+}
+
 // Compact: list or chat. Medium and up: both.
-:host(.has-ticket) .list-pane,
-:host(:not(.has-ticket)) .chat-pane {
+:host(.has-ticket) .mp-list-pane,
+:host(:not(.has-ticket)) .mp-chat-pane {
   display: none;
 
   @include medium-up {

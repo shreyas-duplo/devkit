@@ -1,34 +1,28 @@
-<header class="head">
-  <h1 class="title">Support chat</h1>
-  <a #newLink class="new" routerLink="new" [state]="fromList" [attr.aria-label]="wide() ? null : 'New ticket'">
-    <span class="plus" aria-hidden="true">+</span>
-    @if (wide()) {
-      <span>New ticket</span>
-    }
+<header class="mp-head">
+  <h2 class="mp-title">Tickets</h2>
+  <a #newLink class="mp-new" routerLink="new" [state]="fromList">
+    <span class="mp-plus" aria-hidden="true">+</span>
+    <span>New ticket</span>
   </a>
 </header>
 
-<nav class="rows" aria-label="Tickets">
+<nav class="mp-rows" aria-label="Tickets">
   <ul>
     @for (r of rows(); track r.id) {
       <li>
         <a
           #row
-          class="ticket-row"
+          class="mp-ticket"
           [routerLink]="[r.id]"
           [state]="fromList"
           [attr.data-id]="r.id"
-          [class.selected]="r.id === selectedId()"
+          [class.mp-selected]="r.id === selectedId()"
           [attr.aria-current]="r.id === selectedId() ? 'page' : null"
         >
-          <span class="line">
-            <span class="row-title">{{ r.title }}</span>
-            <span class="pill" [class.open]="r.open">{{ r.open ? 'Open' : 'Resolved' }}</span>
-          </span>
-          <span class="line">
-            <span class="preview">{{ r.preview }}</span>
-            <time class="time" [attr.datetime]="r.iso">{{ r.time }}</time>
-          </span>
+          <span class="mp-dot" [class.mp-open]="r.open" aria-hidden="true"></span>
+          <span class="mp-ticket-title">{{ r.title }}</span>
+          <time class="mp-time" [attr.datetime]="r.iso">{{ r.time }}</time>
+          <span class="mp-preview"><span class="mp-sr">{{ r.open ? 'Open' : 'Resolved' }}. </span>{{ r.preview }}</span>
         </a>
       </li>
     }

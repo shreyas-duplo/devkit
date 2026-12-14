@@ -13,124 +13,172 @@
   overflow: hidden;
 }
 
-.head {
+:focus-visible {
+  outline: 2px solid $g-primary;
+  outline-offset: 2px;
+}
+
+.mp-head {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5rem;
   min-height: 56px;
-  padding: 6px 12px;
+  padding: 0 1rem;
   border-bottom: 1px solid $g-border;
 
   @media (max-height: 479px) {
-    height: 40px;
-    min-height: 0;
-    padding-block: 0;
+    min-height: 40px;
   }
 }
 
-.back {
+.mp-back {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 44px;
   height: 44px;
-  margin: -2px 0 -2px -8px;
-  padding: 0;
+  margin-left: -0.75rem;
+  padding: 0 0 3px; // optical centre of the glyph
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: $g-headings;
-  font-size: 28px;
+  font-size: 1.857rem;
   line-height: 1;
+
+  &:hover {
+    background: $g-neutral-50;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
 
   @include medium-up {
     display: none;
   }
+
+  @media (max-height: 479px) {
+    height: 40px;
+  }
 }
 
-.title {
-  flex: 1;
+.mp-title {
+  flex: 0 1 auto;
   min-width: 0;
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: $g-headings;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.pill {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, $g-success 15%, transparent);
-  color: $g-success-text;
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 600;
 
-  &.open {
-    background: color-mix(in srgb, $g-warning 15%, transparent);
-    color: $g-warning-text;
+  &:focus-visible {
+    outline-offset: -2px;
   }
 }
 
-.messages {
+.mp-status {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.357rem;
+  color: $g-secondary-text; // --text-muted fails AA
+  font-size: 0.786rem;
+}
+
+.mp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $g-success;
+
+  &.mp-open {
+    background: $g-warning;
+  }
+}
+
+.mp-messages {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 12px;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
   color: $g-body;
-}
 
-.msg {
-  display: flex;
-  gap: 8px;
-  min-width: 0;
-
-  &.user {
-    justify-content: flex-end;
+  // Inside a scroller: keep rings inside so they aren't clipped.
+  &:focus-visible,
+  :focus-visible {
+    outline-offset: -2px;
   }
 }
 
-.bot-avatar {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.mp-msg {
+  min-width: 0;
+
+  &.mp-user {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  &.mp-assistant {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 0.571rem;
+    align-items: start;
+  }
+}
+
+.mp-bot {
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  background: $g-primary;
-  color: $g-on-primary;
-
-  mat-icon {
-    width: 16px;
-    height: 16px;
-  }
+  color: $g-primary-text;
 }
 
-.body {
-  flex: 0 1 auto;
+.mp-msg-body {
+  grid-column: 2;
   min-width: 0;
-  max-width: 85%;
   padding-top: 2px;
 }
 
-.bubble {
+.mp-bubble {
   min-width: 0;
-  max-width: 80%;
-  padding: 8px 12px;
-  border-radius: 1.25rem;
-  background: color-mix(in srgb, $g-primary 10%, transparent);
+  max-width: 88%;
+  padding: 0.714rem 1.071rem;
+  border-radius: 1.5rem 1.5rem 6px 1.5rem;
+  background: $g-primary-50;
   color: $g-headings;
+
+  @include medium-up {
+    max-width: 80%;
+  }
 }
 
-.thinking {
+.mp-msg-time {
+  grid-column: 2;
+  margin-top: 0.286rem;
   color: $g-secondary-text;
+  font-size: 0.786rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-typing {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  padding-top: 0;
+  color: $g-muted;
+
+  .dots-loader {
+    margin-left: 0;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     .dots-loader span {
@@ -141,58 +189,76 @@
   }
 }
 
-.chips {
+.mp-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin: 6px 0 0;
+  gap: 0.571rem;
+  margin: 0.5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.att-chip {
+.mp-chip {
   display: inline-flex;
+  align-items: center;
   max-width: 100%;
   min-width: 0;
-  padding: 2px 10px;
+  padding: 0.214rem 0.714rem;
   border: 1px solid $g-border;
   border-radius: 999px;
-  background: $g-surface;
+  background: $g-surface-subtle;
   color: $g-body;
-  font-size: 13px;
+  font-size: 0.857rem;
 }
 
-.chip-name {
+.mp-chip-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.chip-size {
+.mp-chip-size {
   flex: none;
-  margin-left: 6px;
+  margin-left: 0.429rem;
   color: $g-secondary-text;
 }
 
-.hint,
-.empty {
-  margin: 0;
+.mp-hint {
+  margin: auto 0;
   color: $g-secondary-text;
-}
-
-.empty {
-  margin: auto;
-  padding: 24px;
+  font-size: 0.929rem;
   text-align: center;
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.mp-empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: $g-body;
+    font-size: 0.929rem;
+  }
+}
+
+.mp-empty-icon {
+  width: 22px;
+  height: 22px;
+  color: $g-neutral-400;
+}
+
+.mp-empty-new {
+  margin-top: 0.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.mp-sr {
+  @extend %mp-sr-only;
 }

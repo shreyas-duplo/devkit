@@ -1,32 +1,32 @@
-<div class="composer-card">
+<div class="mp-composer">
   @if (attachments().length) {
-    <ul class="chips" aria-label="Attachments">
+    <ul class="mp-chips" aria-label="Attachments">
       @for (a of attachments(); track $index) {
-        <li class="att-chip">
-          <span class="chip-name">{{ a.name }}</span>
-          <span class="chip-size">{{ formatSize(a.sizeBytes) }}</span>
-          <button type="button" class="chip-remove" [attr.aria-label]="'Remove ' + a.name" (click)="remove($index)">×</button>
+        <li class="mp-chip">
+          <span class="mp-chip-name">{{ a.name }}</span>
+          <span class="mp-chip-size">{{ formatSize(a.sizeBytes) }}</span>
+          <button type="button" class="mp-chip-remove" [attr.aria-label]="'Remove ' + a.name" (click)="remove($index)">×</button>
         </li>
       }
     </ul>
   }
-  <div class="composer-row">
-    <button type="button" class="icon-btn attach" aria-label="Attach files" (click)="file.click()">
+  <textarea
+    #ta
+    rows="1"
+    aria-label="Message"
+    placeholder="Message"
+    [value]="text()"
+    (input)="onInput(ta)"
+    (keydown)="onKeydown($event)"
+  ></textarea>
+  <div class="mp-toolbar">
+    <button type="button" class="mp-icon-btn mp-attach" aria-label="Attach files" (click)="file.click()">
       <mat-icon svgIcon="paperclip" aria-hidden="true" />
     </button>
     <input #file type="file" multiple hidden (change)="addFiles(file)" />
-    <textarea
-      #ta
-      rows="1"
-      aria-label="Message"
-      placeholder="Message"
-      [value]="text()"
-      (input)="onInput(ta)"
-      (keydown)="onKeydown($event)"
-    ></textarea>
     <button
       type="button"
-      class="icon-btn send"
+      class="mp-icon-btn mp-send"
       aria-label="Send"
       [disabled]="!canSend()"
       (mousedown)="$event.preventDefault()"

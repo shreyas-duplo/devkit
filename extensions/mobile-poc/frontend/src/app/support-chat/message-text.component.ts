@@ -53,7 +53,7 @@ function parseSegments(text: string): Segment[] {
 
     p,
     ul {
-      margin: 0 0 6px;
+      margin: 0 0 0.429rem;
     }
 
     ul {
@@ -61,18 +61,25 @@ function parseSegments(text: string): Segment[] {
     }
 
     pre {
-      margin: 4px 0 6px;
-      padding: 8px 10px;
+      margin: 0.286rem 0 0.429rem;
+      padding: 0.75rem;
       max-width: 100%;
       overflow-x: auto;
       white-space: pre;
       overflow-wrap: normal;
-      border-radius: 8px;
+      border: 1px solid $g-border;
+      border-radius: 10px;
       background: $g-code-surface;
       color: $g-terminal-fg; // --code-surface is dark in both modes
       color-scheme: dark; // dark scrollbar track
       font-family: $g-mono;
-      font-size: 13px;
+      font-size: 0.857rem;
+      line-height: 1.5;
+
+      &:focus-visible {
+        outline: 2px solid $g-primary;
+        outline-offset: -2px; // a scroller: keep the ring inside
+      }
     }
 
     code {

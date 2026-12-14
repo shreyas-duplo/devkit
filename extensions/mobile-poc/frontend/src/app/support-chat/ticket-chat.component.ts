@@ -3,13 +3,14 @@ import {
   output, untracked, viewChild,
 } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
 import { ChatComposerComponent, ComposerSend, formatSize } from './chat-composer.component';
 import { ChatMessage, Ticket } from './chat.models';
 import { MessageTextComponent } from './message-text.component';
 
 @Component({
   selector: 'mp-ticket-chat',
-  imports: [MatIconModule, MessageTextComponent, ChatComposerComponent],
+  imports: [MatIconModule, RouterLink, MessageTextComponent, ChatComposerComponent],
   templateUrl: './ticket-chat.component.html',
   styleUrl: './ticket-chat.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -23,6 +24,8 @@ export class TicketChatComponent {
   readonly send = output<ComposerSend>();
 
   protected readonly formatSize = formatSize;
+  protected readonly clock = (at: number) => new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  protected readonly iso = (at: number) => new Date(at).toISOString();
 
   private readonly injector = inject(Injector);
   private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
@@ -41,6 +44,14 @@ export class TicketChatComponent {
   });
 
   constructor() {
+    // Switching tickets clears the composer; a draft turning into its ticket keeps it.
+    let shown: string | null | undefined;
+    effect(() => {
+      const next = this.draft() ? 'new' : this.ticket()?.id ?? null;
+      const from = shown;
+      shown = next;
+      if (from !== undefined && from !== next && from !== 'new') untracked(() => this.composer()?.reset());
+    });
     effect(() => {
       this.ticket()?.id;
       this.ticket()?.messages.length;

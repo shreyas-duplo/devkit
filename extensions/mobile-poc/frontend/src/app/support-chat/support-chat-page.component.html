@@ -1,7 +1,8 @@
-<div class="page">
-  <mp-ticket-list class="list-pane" [tickets]="store.tickets()" [selectedId]="ticket()?.id ?? null" [wide]="wide()" />
+<div class="mp-page">
+  <h1 class="mp-sr">Support chat</h1>
+  <mp-ticket-list class="mp-list-pane" [tickets]="store.tickets()" [selectedId]="ticket()?.id ?? null" />
   <mp-ticket-chat
-    class="chat-pane"
+    class="mp-chat-pane"
     [ticket]="ticket()"
     [draft]="isDraft()"
     [pending]="pending()"

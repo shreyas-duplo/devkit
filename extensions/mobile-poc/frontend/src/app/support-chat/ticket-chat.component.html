@@ -1,53 +1,62 @@
 @if (ticket() || draft()) {
-  <header class="head">
+  <header class="mp-head">
     @if (narrow()) {
-      <button type="button" class="back" aria-label="Back to tickets" (click)="back.emit()">‹</button>
+      <button type="button" class="mp-back" aria-label="Back to tickets" (click)="back.emit()">‹</button>
     }
-    <h2 #heading class="title" tabindex="-1">{{ ticket()?.title ?? 'New ticket' }}</h2>
+    <h2 #heading class="mp-title" tabindex="-1">{{ ticket()?.title ?? 'New ticket' }}</h2>
     @if (ticket(); as t) {
-      <span class="pill" [class.open]="t.status === 'open'">{{ t.status === 'open' ? 'Open' : 'Resolved' }}</span>
+      <span class="mp-status"><span class="mp-dot" [class.mp-open]="t.status === 'open'" aria-hidden="true"></span>{{ t.status === 'open' ? 'Open' : 'Resolved' }}</span>
     }
   </header>
 
-  <div #list class="messages" role="region" aria-label="Messages" tabindex="0">
+  <div #list class="mp-messages" role="region" aria-label="Messages" tabindex="0">
     @for (m of ticket()?.messages ?? []; track m.id) {
       @if (m.role === 'assistant') {
-        <div class="msg assistant">
-          <span class="bot-avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
-          <div class="body">
-            <span class="visually-hidden">Assistant:</span>
+        <div class="mp-msg mp-assistant">
+          <mat-icon class="mp-bot" svgIcon="robot-outline" aria-hidden="true" />
+          <div class="mp-msg-body">
+            <span class="mp-sr">Assistant:</span>
             <mp-message-text [text]="m.text" />
           </div>
+          <time class="mp-msg-time" [attr.datetime]="iso(m.at)">{{ clock(m.at) }}</time>
         </div>
       } @else {
-        <div class="msg user">
-          <div class="bubble">
-            <span class="visually-hidden">You:</span>
+        <div class="mp-msg mp-user">
+          <div class="mp-bubble">
+            <span class="mp-sr">You:</span>
             <mp-message-text [text]="m.text" />
             @if (m.attachments.length) {
-              <ul class="chips" aria-label="Attachments">
+              <ul class="mp-chips" aria-label="Attachments">
                 @for (a of m.attachments; track $index) {
-                  <li class="att-chip"><span class="chip-name">{{ a.name }}</span> <span class="chip-size">{{ formatSize(a.sizeBytes) }}</span></li>
+                  <li class="mp-chip"><span class="mp-chip-name">{{ a.name }}</span> <span class="mp-chip-size">{{ formatSize(a.sizeBytes) }}</span></li>
                 }
               </ul>
             }
           </div>
+          <time class="mp-msg-time" [attr.datetime]="iso(m.at)">{{ clock(m.at) }}</time>
         </div>
       }
     } @empty {
-      <p class="hint">Describe the problem to open a ticket.</p>
+      <p class="mp-hint">Describe the problem to open a ticket.</p>
     }
     @if (pending()) {
-      <div class="msg assistant">
-        <span class="bot-avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
-        <div class="body thinking">Thinking<span class="dots-loader" aria-hidden="true"><span></span><span></span><span></span></span></div>
+      <div class="mp-msg mp-assistant">
+        <mat-icon class="mp-bot" svgIcon="robot-outline" aria-hidden="true" />
+        <div class="mp-msg-body mp-typing">
+          <span class="mp-sr">Assistant is typing</span>
+          <span class="dots-loader" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
       </div>
     }
   </div>
 
-  <div class="visually-hidden" role="status">{{ announcement() }}</div>
+  <div class="mp-sr" role="status">{{ announcement() }}</div>
 
   <mp-chat-composer [disabled]="pending()" (send)="send.emit($event)" />
 } @else {
-  <p class="empty">Pick a ticket or start a new one.</p>
+  <div class="mp-empty">
+    <mat-icon class="mp-empty-icon" svgIcon="message-text-outline" aria-hidden="true" />
+    <p>Pick a ticket or start a new one.</p>
+    <a class="btn btn-primary mp-empty-new" routerLink="new">New ticket</a>
+  </div>
 }

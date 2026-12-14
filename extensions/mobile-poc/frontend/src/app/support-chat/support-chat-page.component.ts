@@ -67,6 +67,11 @@ export class SupportChatPageComponent {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const ro = new ResizeObserver(([entry]) => this.wide.set(entry.contentRect.width >= MEDIUM_PX));
     ro.observe(host);
+    // Seed before first paint so the back button doesn't flash on wide screens.
+    afterNextRender({
+      earlyRead: () => host.getBoundingClientRect().width >= MEDIUM_PX,
+      write: wide => this.wide.set(wide),
+    });
     inject(DestroyRef).onDestroy(() => ro.disconnect());
 
     this.router.events.pipe(filter(e => e instanceof NavigationEnd), takeUntilDestroyed()).subscribe(() => {

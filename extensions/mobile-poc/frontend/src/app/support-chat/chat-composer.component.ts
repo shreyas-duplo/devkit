@@ -35,6 +35,14 @@ export class ChatComposerComponent {
     this.textarea().nativeElement.focus();
   }
 
+  /** Clears text and attachments. */
+  reset(): void {
+    this.textarea().nativeElement.value = '';
+    this.text.set('');
+    this.attachments.set([]);
+    this.grow();
+  }
+
   protected onInput(ta: HTMLTextAreaElement): void {
     this.text.set(ta.value);
     this.grow();
@@ -66,12 +74,8 @@ export class ChatComposerComponent {
   protected submit(): void {
     if (!this.canSend()) return;
     this.send.emit({ text: this.text(), attachments: this.attachments() });
-    const ta = this.textarea().nativeElement;
-    ta.value = '';
-    this.text.set('');
-    this.attachments.set([]);
-    this.grow();
-    ta.focus();
+    this.reset();
+    this.textarea().nativeElement.focus();
   }
 
   // CSS caps the line count; this adds the 30%-of-pane cap.
