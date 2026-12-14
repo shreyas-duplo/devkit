@@ -8,14 +8,14 @@ $pad-y: 10px;
   padding: 8px 12px 12px;
 }
 
-.card {
+.composer-card {
   border: 1px solid $g-border;
   border-radius: 1.25rem;
   background: $g-input-bg;
   padding: 2px;
 }
 
-.row {
+.composer-row {
   display: flex;
   align-items: flex-end;
   gap: 2px;
@@ -48,7 +48,7 @@ textarea {
   }
 }
 
-.card:focus-within {
+.composer-card:focus-within {
   border-color: $g-primary;
   box-shadow: 0 0 0 1px $g-primary;
 }
@@ -90,7 +90,7 @@ textarea {
   list-style: none;
 }
 
-.chip {
+.att-chip {
   display: inline-flex;
   align-items: center;
   max-width: 100%;

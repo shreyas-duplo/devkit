@@ -66,6 +66,12 @@ legend {
     min-height: 44px;
     color: $g-body;
     cursor: pointer;
+
+    // Theme pins the box to the first text line's top; move it down to the centred line.
+    &::before,
+    &::after {
+      translate: 0 calc((44px - 1lh) / 2);
+    }
   }
 }
 

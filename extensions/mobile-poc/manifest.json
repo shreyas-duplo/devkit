@@ -2,10 +2,10 @@
   "manifestVersion": "1.0",
   "id": "com.duplocloud.mobile-poc",
   "name": "Mobile POC",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "sdkVersion": "REPLACED_BY_SKILL_FROM_sdk-version_ENDPOINT",
   "backend": {
-    "assemblyDir": "com.duplocloud.mobile-poc/0.1.0/backend",
+    "assemblyDir": "com.duplocloud.mobile-poc/0.1.2/backend",
     "entryAssembly": "Duplo.Extension.MobilePoc.dll"
   },
   "resources": [{

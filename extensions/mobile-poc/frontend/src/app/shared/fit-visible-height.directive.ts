@@ -3,6 +3,21 @@ import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@ang
 const MIN_HEIGHT_PX = 240;
 const BOTTOM_GAP_PX = 8;
 
+/** Height of the shell below the host (ancestor bottom padding/border + later in-flow siblings, e.g. footer). */
+function chromeBelow(host: HTMLElement): number {
+  let total = 0;
+  for (let el: HTMLElement = host; el.parentElement && el.parentElement !== document.body; el = el.parentElement) {
+    const parent = el.parentElement;
+    const cs = getComputedStyle(parent);
+    total += parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
+    for (let sib = el.nextElementSibling; sib; sib = sib.nextElementSibling) {
+      const pos = getComputedStyle(sib).position;
+      if (pos !== 'fixed' && pos !== 'absolute') total += sib.getBoundingClientRect().height;
+    }
+  }
+  return total;
+}
+
 @Directive({ selector: '[mpFitVisibleHeight]' })
 export class FitVisibleHeightDirective {
   constructor() {
@@ -16,8 +31,8 @@ export class FitVisibleHeightDirective {
       frame = 0;
       if (vv.scale > 1.01) return;
       const top = host.getBoundingClientRect().top;
-      const height = vv.offsetTop + vv.height - top - BOTTOM_GAP_PX;
-      host.style.height = `${Math.max(MIN_HEIGHT_PX, Math.round(height))}px`;
+      const height = vv.offsetTop + vv.height - top - Math.max(BOTTOM_GAP_PX, chromeBelow(host));
+      host.style.height = `${Math.max(MIN_HEIGHT_PX, Math.floor(height))}px`;
     };
     // One rAF per burst of events.
     const schedule = () => {

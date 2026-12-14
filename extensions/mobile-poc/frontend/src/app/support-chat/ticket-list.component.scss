@@ -74,13 +74,14 @@
   }
 }
 
-.row {
+.ticket-row {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
+  min-width: 0;
   min-height: 56px;
-  padding: 8px 12px;
+  padding: 8px 8px 8px 12px; // same inline padding as .head
   color: $g-body;
   text-decoration: none;
 

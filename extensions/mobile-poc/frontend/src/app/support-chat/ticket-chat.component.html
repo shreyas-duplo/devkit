@@ -13,7 +13,7 @@
     @for (m of ticket()?.messages ?? []; track m.id) {
       @if (m.role === 'assistant') {
         <div class="msg assistant">
-          <span class="avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
+          <span class="bot-avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
           <div class="body">
             <span class="visually-hidden">Assistant:</span>
             <mp-message-text [text]="m.text" />
@@ -27,7 +27,7 @@
             @if (m.attachments.length) {
               <ul class="chips" aria-label="Attachments">
                 @for (a of m.attachments; track $index) {
-                  <li class="chip"><span class="chip-name">{{ a.name }}</span> <span class="chip-size">{{ formatSize(a.sizeBytes) }}</span></li>
+                  <li class="att-chip"><span class="chip-name">{{ a.name }}</span> <span class="chip-size">{{ formatSize(a.sizeBytes) }}</span></li>
                 }
               </ul>
             }
@@ -39,7 +39,7 @@
     }
     @if (pending()) {
       <div class="msg assistant">
-        <span class="avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
+        <span class="bot-avatar" aria-hidden="true"><mat-icon svgIcon="robot-outline" /></span>
         <div class="body thinking">Thinking<span class="dots-loader" aria-hidden="true"><span></span><span></span><span></span></span></div>
       </div>
     }

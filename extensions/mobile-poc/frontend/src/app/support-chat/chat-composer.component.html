@@ -1,8 +1,8 @@
-<div class="card">
+<div class="composer-card">
   @if (attachments().length) {
     <ul class="chips" aria-label="Attachments">
       @for (a of attachments(); track $index) {
-        <li class="chip">
+        <li class="att-chip">
           <span class="chip-name">{{ a.name }}</span>
           <span class="chip-size">{{ formatSize(a.sizeBytes) }}</span>
           <button type="button" class="chip-remove" [attr.aria-label]="'Remove ' + a.name" (click)="remove($index)">×</button>
@@ -10,7 +10,7 @@
       }
     </ul>
   }
-  <div class="row">
+  <div class="composer-row">
     <button type="button" class="icon-btn attach" aria-label="Attach files" (click)="file.click()">
       <mat-icon svgIcon="paperclip" aria-hidden="true" />
     </button>
