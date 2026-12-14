@@ -52,6 +52,8 @@ legend {
   padding: 0;
   margin-bottom: 4px;
   color: $g-headings;
+  font-size: 0.857rem; // match .element-label; Bootstrap's legend is 1.5rem
+  line-height: 1.45;
 }
 
 .custom-control {

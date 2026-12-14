@@ -69,7 +69,8 @@ function parseSegments(text: string): Segment[] {
       overflow-wrap: normal;
       border-radius: 8px;
       background: $g-code-surface;
-      color: $g-body;
+      color: $g-terminal-fg; // --code-surface is dark in both modes
+      color-scheme: dark; // dark scrollbar track
       font-family: $g-mono;
       font-size: 13px;
     }

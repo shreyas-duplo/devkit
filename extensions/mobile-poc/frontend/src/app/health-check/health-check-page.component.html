@@ -58,8 +58,10 @@
       @for (c of snap.charts; track c.metric) {
         <figure class="chart-card">
           <figcaption class="chart-title">{{ c.title }}</figcaption>
-          <div class="chart" role="img" [attr.aria-label]="c.title + '. ' + c.summary"
-               echarts [options]="c.options" [theme]="theme()" [autoResize]="true"></div>
+          <!-- ECharts aria overwrites aria-label on its own element, so the label sits on a wrapper. -->
+          <div role="img" [attr.aria-label]="c.title + '. ' + c.summary">
+            <div class="chart" echarts [options]="c.options" [theme]="theme()" [autoResize]="true"></div>
+          </div>
         </figure>
       }
     } @else {

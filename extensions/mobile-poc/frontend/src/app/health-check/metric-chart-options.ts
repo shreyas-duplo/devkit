@@ -30,7 +30,8 @@ export function chartsFor(form: HealthForm, endDate: Date, reducedMotion: boolea
     const options: EChartsCoreOption = {
       animation: !reducedMotion,
       aria: { enabled: true },
-      grid: { top: form.compare ? 36 : 16, right: 12, bottom: 8, left: 8, containLabel: true },
+      // Top leaves room for the y-axis unit name (and the legend when comparing).
+      grid: { top: form.compare ? 52 : 28, right: 12, bottom: 8, left: 8, containLabel: true },
       tooltip: { trigger: 'axis', confine: true },
       ...(form.compare ? { legend: { top: 0 } } : {}),
       xAxis: { type: 'category', data: now.map(p => p.day) },
